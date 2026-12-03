@@ -14,15 +14,17 @@
       try { t = localStorage.getItem('tema'); } catch (e) {}
       if (!t) { t = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'oscuro' : 'claro'; }
       document.documentElement.setAttribute('data-tema', t);
+      document.documentElement.classList.add('js');
     })();
   </script>
 </head>
 <body>
+  <div class="aurora" aria-hidden="true"><span></span><span></span><span></span></div>
+  <div class="luz-cursor" id="luzCursor" aria-hidden="true"></div>
   <a class="saltar" href="#contenido">Saltar al contenido</a>
 
-  <!-- BARRA SUPERIOR FIJA -->
-  <header class="barra">
-    <div class="progreso" aria-hidden="true"><span id="progreso"></span></div>
+  <!-- BARRA SUPERIOR: cápsula flotante (en móvil, dock inferior) -->
+  <header class="barra" id="barra">
     <div class="barra-interior">
       <a class="marca" href="#inicio" aria-label="samonzfu, ir al inicio">
         <img src="media/logo-vectorial.svg" alt="" width="36" height="36">
@@ -31,12 +33,12 @@
 
       <nav class="menu" id="menu" aria-label="Secciones">
         <ul>
-          <li><a href="#imagen">Imagen</a></li>
-          <li><a href="#audio">Audio</a></li>
-          <li><a href="#video">Vídeo</a></li>
-          <li><a href="#animacion">Animación</a></li>
-          <li><a href="#efectos">Efectos</a></li>
-          <li><a href="#licencias">Licencias</a></li>
+          <li><a href="#imagen"><svg class="nav-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="3" rx="2"/><circle cx="9" cy="9" r="2"/><path d="m21 15-3.1-3.1a2 2 0 0 0-2.8 0L6 21"/></svg><span class="t">Imagen</span></a></li>
+          <li><a href="#audio"><svg class="nav-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg><span class="t">Audio</span></a></li>
+          <li><a href="#video"><svg class="nav-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m16 13 5.2 3.5a.5.5 0 0 0 .8-.4V7.9a.5.5 0 0 0-.8-.4L16 10.5"/><rect x="2" y="6" width="14" height="12" rx="2"/></svg><span class="t">Vídeo</span></a></li>
+          <li><a href="#animacion"><svg class="nav-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9.9 15.5A2 2 0 0 0 8.5 14.1l-6.1-1.6a.5.5 0 0 1 0-1L8.5 9.9A2 2 0 0 0 9.9 8.5l1.6-6.1a.5.5 0 0 1 1 0l1.6 6.1a2 2 0 0 0 1.4 1.4l6.1 1.6a.5.5 0 0 1 0 1l-6.1 1.6a2 2 0 0 0-1.4 1.4l-1.6 6.1a.5.5 0 0 1-1 0z"/></svg><span class="t">Animación</span></a></li>
+          <li><a href="#efectos"><svg class="nav-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4"/></svg><span class="t">Efectos</span></a></li>
+          <li><a href="#licencias"><svg class="nav-ico" viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M15 9.4a4 4 0 1 0 0 5.2"/></svg><span class="t">Licencias</span></a></li>
         </ul>
       </nav>
 
@@ -44,29 +46,72 @@
         <svg class="ico-luna" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M20.3 14.6A8.5 8.5 0 0 1 9.4 3.7a.7.7 0 0 0-.9-.9A10 10 0 1 0 21.2 15.5a.7.7 0 0 0-.9-.9Z"/></svg>
         <svg class="ico-sol" viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><circle cx="12" cy="12" r="4.2" fill="currentColor"/><path stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.3 5.3l1.6 1.6M17.1 17.1l1.6 1.6M18.7 5.3l-1.6 1.6M6.9 17.1l-1.6 1.6"/></svg>
       </button>
+      <div class="progreso" aria-hidden="true"><span id="progreso"></span></div>
     </div>
   </header>
 
   <!-- PORTADA -->
   <div class="hero" id="inicio">
-    <img class="hero-img" src="media/paisaje.webp" alt="" width="1200" height="675" fetchpriority="high">
+    <div class="cielo" aria-hidden="true">
+      <div class="estrellas e1"></div>
+      <div class="estrellas e2"></div>
+      <div class="nube n1"></div>
+      <div class="nube n2"></div>
+      <div class="nube n3"></div>
+      <div class="sol-pos">
+        <div class="sol">
+          <div class="sol-halo"></div>
+          <div class="sol-rayos r1"></div>
+          <div class="sol-rayos r2"></div>
+          <div class="sol-anillo" style="--i:0"></div>
+          <div class="sol-anillo" style="--i:1"></div>
+          <div class="sol-anillo" style="--i:2"></div>
+          <div class="sol-disco">
+            <span class="mancha m-a"></span>
+            <span class="mancha m-b"></span>
+            <span class="mancha m-c"></span>
+          </div>
+        </div>
+      </div>
+      <span class="destello d1"></span>
+      <span class="destello d2"></span>
+      <span class="destello d3"></span>
+    </div>
+    <canvas class="hero-particulas" id="particulas" aria-hidden="true"></canvas>
+    <svg class="hero-montes" viewBox="0 0 1440 360" preserveAspectRatio="none" aria-hidden="true">
+      <defs>
+        <linearGradient id="gm0" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#d14a7d"/><stop offset="1" stop-color="#5a1a5c"/></linearGradient>
+        <linearGradient id="gm1" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#6d2068"/><stop offset="1" stop-color="#1f0b2b"/></linearGradient>
+      </defs>
+      <path class="m0" d="M0 190 L110 140 L250 205 L410 105 L560 195 L730 130 L890 205 L1030 120 L1190 195 L1330 140 L1440 200 L1440 360 L0 360Z"/>
+      <path class="m1" d="M0 230 L180 140 L320 215 L520 100 L700 205 L900 125 L1100 225 L1280 150 L1440 215 L1440 360 L0 360Z"/>
+      <path class="m2" d="M0 275 L140 215 L300 270 L480 205 L680 275 L860 210 L1060 280 L1240 225 L1440 275 L1440 360 L0 360Z"/>
+    </svg>
     <div class="hero-cuerpo">
-      <h1>Estudio multimedia</h1>
+      <p class="hero-etiqueta"><span class="punto" aria-hidden="true"></span>Desarrollo de interfaces web</p>
+      <h1 id="tituloHero" aria-label="Estudio multimedia">Estudio multimedia</h1>
       <p class="subtitulo">Mini app de recursos multimedia para Desarrollo de interfaces web.</p>
       <div class="hero-acciones">
-        <a class="btn" href="#imagen">Empezar</a>
-        <a class="btn btn-claro" href="#licencias">Fuentes y licencias</a>
+        <a class="btn magnetico" href="#imagen">Empezar</a>
+        <a class="btn btn-claro magnetico" href="#licencias">Fuentes y licencias</a>
       </div>
+      <ul class="hero-cifras" aria-label="Resumen del proyecto">
+        <li><strong data-contar="99.9" data-dec="1" data-sufijo=" %">0</strong><span>menos peso en imagen</span></li>
+        <li><strong data-contar="2" >0</strong><span>formatos de audio y vídeo</span></li>
+        <li><strong data-contar="60">0</strong><span>fotogramas por animación</span></li>
+        <li><strong data-contar="4">0</strong><span>recursos con licencia CC BY</span></li>
+      </ul>
     </div>
+    <a class="hero-scroll" href="#imagen" aria-label="Bajar a la primera sección"><span></span></a>
   </div>
 
   <main id="contenido">
     <!-- 1. IMAGEN -->
     <section id="imagen" aria-labelledby="t-imagen">
-      <h2 id="t-imagen">Imagen: mapa de bits frente a vectorial</h2>
-      <p class="intro">La imagen de abajo es un <strong>mapa de bits</strong>: está formada por píxeles y pierde calidad al ampliarla. El logotipo de la cabecera es <strong>vectorial (SVG)</strong>: se define con formas matemáticas y se escala sin pérdida.</p>
+      <h2 id="t-imagen" data-reveal="titulo">Imagen: mapa de bits frente a vectorial</h2>
+      <p class="intro" data-reveal>La imagen de abajo es un <strong>mapa de bits</strong>: está formada por píxeles y pierde calidad al ampliarla. El logotipo de la cabecera es <strong>vectorial (SVG)</strong>: se define con formas matemáticas y se escala sin pérdida.</p>
 
-      <figure class="foto">
+      <figure class="foto tilt" data-reveal="zoom">
         <picture>
           <source srcset="media/paisaje-small.webp 480w, media/paisaje.webp 1200w" sizes="(max-width: 600px) 100vw, 1000px" type="image/webp">
           <img src="media/paisaje.jpg" alt="Paisaje de montañas violetas con un sol al atardecer" width="1200" height="675" loading="lazy">
@@ -74,7 +119,7 @@
         <figcaption>Paisaje generado por código (WebP con alternativa JPG).</figcaption>
       </figure>
 
-      <div class="banco" aria-labelledby="t-zoom">
+      <div class="banco" aria-labelledby="t-zoom" data-reveal>
         <h3 id="t-zoom">Amplía y compara</h3>
         <p class="nota">Es el mismo logotipo en los dos casos. Sube el zoom y mira cómo se comporta el borde del sol.</p>
 
@@ -96,8 +141,8 @@
         <p class="estado" id="zoomEstado">Con poco zoom los dos se ven igual.</p>
       </div>
 
-      <h3>Optimización: peso frente a calidad</h3>
-      <div class="tabla-wrap">
+      <h3 data-reveal>Optimización: peso frente a calidad</h3>
+      <div class="tabla-wrap" data-reveal>
         <table>
           <caption>Comparativa de la misma imagen en distintos formatos</caption>
           <thead>
@@ -116,10 +161,10 @@
 
     <!-- 2. AUDIO -->
     <section id="audio" aria-labelledby="t-audio">
-      <h2 id="t-audio">Audio HTML5</h2>
-      <p class="intro">El elemento <code>&lt;audio&gt;</code> con <code>controls</code> reproduce un archivo. El <em>contenedor</em> (MP3, OGG) es el «envoltorio» del archivo y el <em>códec</em> (MP3, Vorbis) es el algoritmo que comprime el sonido.</p>
+      <h2 id="t-audio" data-reveal="titulo">Audio HTML5</h2>
+      <p class="intro" data-reveal>El elemento <code>&lt;audio&gt;</code> con <code>controls</code> reproduce un archivo. El <em>contenedor</em> (MP3, OGG) es el «envoltorio» del archivo y el <em>códec</em> (MP3, Vorbis) es el algoritmo que comprime el sonido.</p>
 
-      <div class="banco reproductor" id="bancoAudio">
+      <div class="banco reproductor" id="bancoAudio" data-reveal>
         <div class="disco" aria-hidden="true">
           <span class="disco-sol"></span>
           <div class="eq"><span></span><span></span><span></span><span></span><span></span><span></span><span></span></div>
@@ -149,10 +194,10 @@
 
     <!-- 3. VÍDEO -->
     <section id="video" aria-labelledby="t-video">
-      <h2 id="t-video">Vídeo HTML5</h2>
-      <p class="intro">El elemento <code>&lt;video&gt;</code> ofrece dos fuentes: <strong>MP4</strong> (contenedor MP4, códec H.264) y <strong>WebM</strong> (contenedor WebM, códec VP9). El navegador usa la primera que pueda reproducir.</p>
+      <h2 id="t-video" data-reveal="titulo">Vídeo HTML5</h2>
+      <p class="intro" data-reveal>El elemento <code>&lt;video&gt;</code> ofrece dos fuentes: <strong>MP4</strong> (contenedor MP4, códec H.264) y <strong>WebM</strong> (contenedor WebM, códec VP9). El navegador usa la primera que pueda reproducir.</p>
 
-      <div class="banco" id="bancoVideo">
+      <div class="banco" id="bancoVideo" data-reveal>
         <video id="video-el" controls preload="metadata" width="640" height="360" poster="media/amanecer-poster.webp">
           <source src="media/amanecer.mp4" type="video/mp4">
           <source src="media/amanecer.webm" type="video/webm">
@@ -178,10 +223,10 @@
 
     <!-- 4. ANIMACIÓN -->
     <section id="animacion" aria-labelledby="t-animacion">
-      <h2 id="t-animacion">Animación: fotograma, capa y FPS</h2>
-      <p class="intro">Una animación es una sucesión de <strong>fotogramas</strong>. Cada fotograma se compone de varias <strong>capas</strong> superpuestas (fondo, sol, montañas). Los <strong>FPS</strong> indican cuántos fotogramas se muestran por segundo.</p>
+      <h2 id="t-animacion" data-reveal="titulo">Animación: fotograma, capa y FPS</h2>
+      <p class="intro" data-reveal>Una animación es una sucesión de <strong>fotogramas</strong>. Cada fotograma se compone de varias <strong>capas</strong> superpuestas (fondo, sol, montañas). Los <strong>FPS</strong> indican cuántos fotogramas se muestran por segundo.</p>
 
-      <div class="banco dos-col">
+      <div class="banco dos-col" data-reveal>
         <canvas id="lienzo" width="640" height="360" role="img" aria-label="Animación de un amanecer sobre montañas, dibujada por capas"></canvas>
 
         <div class="panel">
@@ -219,10 +264,10 @@
 
     <!-- 5. EFECTOS -->
     <section id="efectos" aria-labelledby="t-efectos">
-      <h2 id="t-efectos">Efectos básicos: brillo, tinte y transparencia</h2>
-      <p class="intro">Prueba los tres efectos sobre la imagen. Se aplican con CSS (<code>filter</code> y <code>opacity</code>) sin modificar el archivo original.</p>
+      <h2 id="t-efectos" data-reveal="titulo">Efectos básicos: brillo, tinte y transparencia</h2>
+      <p class="intro" data-reveal>Prueba los tres efectos sobre la imagen. Se aplican con CSS (<code>filter</code> y <code>opacity</code>) sin modificar el archivo original.</p>
 
-      <div class="banco dos-col">
+      <div class="banco dos-col" data-reveal>
         <div class="visor">
           <div class="visor-fondo" aria-hidden="true"></div>
           <img id="imgEfecto" src="media/paisaje.webp" alt="Paisaje con efectos de brillo, tinte y transparencia aplicados" width="1200" height="675">
@@ -261,7 +306,7 @@
 
     <!-- 6. LICENCIAS (desplegable) -->
     <section id="licencias" class="sec-licencias">
-      <details class="desplegable" id="detLicencias">
+      <details class="desplegable" id="detLicencias" data-reveal>
         <summary>
           <span class="sum-texto">
             <h2 id="t-licencias">Fuentes y licencias</h2>
@@ -275,7 +320,7 @@
         <div class="desp-cuerpo">
           <p>Todos los recursos de esta página se han creado expresamente para el proyecto mediante código, por lo que no dependen de material de terceros.</p>
 
-          <div class="tabla-wrap">
+          <div class="tabla-wrap" data-reveal>
             <table>
               <caption>Recursos multimedia utilizados</caption>
               <thead>
@@ -302,6 +347,7 @@
   </main>
 
   <footer class="pie">
+    <div class="pie-sol" aria-hidden="true"></div>
     <p>© 2026 samonzfu · Sara · Desarrollo de interfaces web · Recursos propios bajo licencia CC BY 4.0</p>
   </footer>
 
@@ -310,5 +356,6 @@
   </a>
 
   <script src="js/app.js"></script>
+  <script src="js/efectos.js"></script>
 </body>
 </html>

@@ -4,33 +4,54 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="Sala arcade retro con minijuego y ejemplos interactivos de imagen, audio y vídeo.">
-  <title>Sala arcade de Sara · Multimedia</title>
+  <title>Arcade · Multimedia</title>
   <link rel="stylesheet" href="css/style.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=VT323&display=swap" rel="stylesheet">
   <script src="js/script.js" defer></script>
+  <script src="js/y2k.js" defer></script>
 </head>
 <body>
+  <div id="cargador" class="cargador" role="status"><div class="rueda"></div><p>cargando… <span id="carga-pc">0</span>%</p></div>
+  <div class="fondo" aria-hidden="true"></div>
   <header>
     <div class="barra-superior">
-      <span>★ PORTAL MULTIMEDIA ★</span>
+      <span class="ticker"><span>★ PORTAL MULTIMEDIA ★ juegos · música · vídeo ★ bienvenida a mi rincón digital ★ mejor visto en pantalla grande ★ 🚧 en construcción eterna 🚧 ★ no olvides dar like al capibara ★</span></span>
       <span class="estado"><span class="punto"></span> Sala abierta</span>
     </div>
     <p class="cinta">★ Juegos · Música · Vídeo ★</p>
-    <h1>La sala arcade de Sara</h1>
+    <span class="pegatina p1">100% human made</span><span class="pegatina p2">ditch the feed ♡</span>
+    <h1>Arcade</h1>
     <p class="subtitulo">Minijuegos, música, vídeos y sorpresas para pasar un buen rato.</p>
+  </header>
+  <div class="brillos" aria-hidden="true"><span>✦</span><span>✧</span><span>★</span><span>✦</span><span>♡</span><span>✧</span><span>✦</span><span>★</span><span>✧</span><span>♡</span><span>✦</span><span>✧</span><span>★</span><span>✦</span><span>♡</span><span>✧</span><span>✦</span><span>★</span><span>✧</span><span>♡</span><span>✦</span><span>✧</span><span>★</span><span>✦</span><span>♡</span><span>✧</span></div>
+  <div class="obras" aria-hidden="true"><span>🚧 UNDER CONSTRUCTION 🚧 pardon the glitter 🚧 UNDER CONSTRUCTION 🚧 pardon the glitter 🚧 UNDER CONSTRUCTION 🚧</span></div>
+  <div class="escritorio">
+  <aside class="lateral">
+    <div class="ventana c-morado"><div class="barra"><h2>nAVI.exe</h2></div><div class="cuerpo">
     <nav aria-label="Secciones">
       <a href="#arcade">Jugar</a>
       <a href="#imagen">Imagen</a>
       <a href="#audio">Audio</a>
       <a href="#video">Vídeo</a>
+      <a href="#snake">Snake</a>
       <a href="#youtube">YouTube</a>
       <a href="#interactivo">Interactivo</a>
       <a href="#fuentes">Info y fuentes</a>
-    </nav>
-  </header>
+    </nav></div></div>
+    <div class="ventana c-azul"><div class="barra"><h2>Mood.exe</h2></div><div class="cuerpo">
+      <p>Hoy me siento:</p><button type="button" id="mood" class="mood">😎 de vacaciones</button>
+      <p>Visitante nº</p><p id="visitas" class="contador">000001</p>
+      <button type="button" id="alt-fondo" class="boton boton-bonus">Fondo: ON</button>
+      <button type="button" id="alt-sonido" class="boton">Sonido: OFF</button>
+    </div></div>
+    <div class="ventana c-rosa"><div class="barra"><h2>Stamps.exe</h2></div><div class="cuerpo"><div class="sellos" aria-hidden="true">
+      <span class="sello" style="--s:#ffd6ea">🍓<small>snack time</small></span><span class="sello" style="--s:#d9f0ff">💿<small>y2k forever</small></span>
+      <span class="sello" style="--s:#e6dcff">🎀<small>pink only</small></span><span class="sello" style="--s:#d6ffe9">🐹<small>capi fan</small></span></div></div></div>
+  </aside>
 
   <main>
-    <section id="arcade" class="caja c-rosa">
-      <h2>★ Juego destacado: ¡Atrapa al capibara! ★</h2>
+    <section id="arcade" class="caja ventana c-rosa"><div class="barra"><h2>★ Juego destacado: ¡Atrapa al capibara! ★</h2></div><div class="cuerpo">
       <div class="juego-contenido">
         <div class="juego-info">
           <span class="etiqueta">RETO RÁPIDO · 15 SEGUNDOS</span>
@@ -48,10 +69,9 @@
           <button type="button" id="objetivo-juego" class="objetivo-juego" aria-label="Atrapar al capibara" hidden>🐹</button>
         </div>
       </div>
-    </section>
+    </div></section>
 
-    <section id="imagen" class="caja c-rosa">
-      <h2>Capibara sorpresa</h2>
+    <section id="imagen" class="caja ventana c-rosa"><div class="barra"><h2>Capibara sorpresa</h2></div><div class="cuerpo">
       <figure>
         <button type="button" id="boton-imagen" class="boton-imagen" aria-pressed="false" aria-label="Ver el reverso de la imagen del capibara">
           <picture>
@@ -64,30 +84,37 @@
           <span id="estado-imagen" class="estado-multimedia" aria-live="polite">Pulsa la imagen para darle la vuelta y descubrir el reverso.</span>
         </figcaption>
       </figure>
-    </section>
+    </div></section>
 
-    <section id="audio" class="caja c-verde">
-      <h2>Audio</h2>
-      <audio id="audio-principal" controls preload="none">
-        <source src="audio/melodia.mp3" type="audio/mpeg">
-        <source src="audio/melodia.ogg" type="audio/ogg">
-        Tu navegador no soporta el elemento de audio.
-      </audio>
-      <div id="ecualizador" class="ecualizador" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
-      <p id="estado-audio" class="estado-multimedia" aria-live="polite">Dale al play para escuchar la melodía.</p>
-    </section>
+    <section id="audio" class="caja ventana c-verde"><div class="barra"><h2>Audio</h2></div><div class="cuerpo">
+      <div class="audio-fila">
+        <div class="audio-main">
+          <img class="gif-libre pixel" src="img/gifs/musica.gif" width="99" height="56" alt="Sello animado con un ecualizador: I love my music">
+          <audio id="audio-principal" controls preload="none">
+            <source src="audio/melodia.mp3" type="audio/mpeg">
+            <source src="audio/melodia.ogg" type="audio/ogg">
+            Tu navegador no soporta el elemento de audio.
+          </audio>
+          <div id="ecualizador" class="ecualizador" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+          <p id="estado-audio" class="estado-multimedia" aria-live="polite">Dale al play para escuchar la melodía.</p>
+        </div>
+        <img class="gif-libre betty" src="img/gifs/betty-boop.gif" width="297" height="303" alt="Betty Boop tocando una guitarra rosa">
+      </div>
+    </div></section>
 
-    <section id="video" class="caja c-azul">
-      <h2>Vídeo</h2>
+    <section id="video" class="caja ventana c-azul"><div class="barra"><h2>Vídeo</h2></div><div class="cuerpo">
       <video id="video-principal" controls preload="metadata" poster="img/poster.jpg" width="640" height="360">
         <source src="video/demo.webm" type="video/webm">
         <source src="video/demo.mp4" type="video/mp4">
         Tu navegador no soporta el elemento de vídeo.
       </video>
-      <p id="estado-video" class="estado-multimedia" aria-live="polite">Usa los controles para reproducir o pausar el vídeo.</p>
-    </section>
+      <div class="video-fila">
+        <p id="estado-video" class="estado-multimedia" aria-live="polite">Usa los controles para reproducir o pausar el vídeo.</p>
+        <img class="noodles" src="img/gifs/noodles.gif" width="320" height="240" alt="Vaso de noodles girando en 3D con unos palillos">
+      </div>
+    </div></section>
 
-    <section class="caja c-verde snake-game" aria-label="Minijuego Snake">
+    <section id="snake" class="caja ventana c-verde snake-game" aria-label="Minijuego Snake"><div class="barra"><h2>Snake.exe</h2></div><div class="cuerpo">
       <div class="snake-marcador">
         <p>Puntos <strong id="snake-puntos">0</strong></p>
         <p>Récord <strong id="snake-record">0</strong></p>
@@ -104,17 +131,15 @@
         <button type="button" class="boton boton-bonus" data-direccion="derecha" aria-label="Mover derecha">▶</button>
       </div>
       <p id="snake-estado" class="snake-estado" aria-live="polite">Pulsa «¡Jugar!» para empezar.</p>
-    </section>
+    </div></section>
 
-    <section id="youtube" class="caja c-naranja">
-      <h2>Vídeo de YouTube</h2>
+    <section id="youtube" class="caja ventana c-naranja"><div class="barra"><h2>Vídeo de YouTube</h2></div><div class="cuerpo">
       <div class="yt">
         <iframe src="https://www.youtube.com/embed/0g-7EJYMWH8" title="Tongo | Chop Suey versión peruana (Pomelo)" allow="accelerometer; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>
       </div>
-    </section>
+    </div></section>
 
-    <section id="interactivo" class="caja c-verde">
-      <h2>Extras arcade</h2>
+    <section id="interactivo" class="caja ventana c-verde"><div class="barra"><h2>Extras arcade</h2></div><div class="cuerpo">
 
       <button type="button" class="boton" onclick="saludar()">¡Púlsame!</button>
       <p id="mensaje" class="resultado" aria-live="polite">Aún no has pulsado el botón.</p>
@@ -145,9 +170,9 @@
         <p id="mensaje-bonus" class="resultado" aria-live="polite">¡Pulsa el botón para empezar tu colección de insignias!</p>
       </div>
 
-    </section>
+    </div></section>
 
-    <details id="fuentes" class="caja c-morado desplegable-fuentes">
+    <details id="fuentes" class="caja ventana c-morado desplegable-fuentes">
       <summary>Info y fuentes</summary>
       <h3>Fuentes y licencias</h3>
       <div class="tabla">
@@ -164,9 +189,19 @@
       </div>
     </details>
   </main>
+  </div>
 
   <footer>
+    <div class="botones88"><span>HTML5 ✔</span><span>CSS3 ✔</span><span>CC0 · libre</span><span>★ capibara fan ★</span><span>best viewed: Chrome</span></div>
     <p>Sara Monzó Fuentes <span aria-hidden="true">★</span> Gracias por pasarte por la sala arcade</p>
+      <img class="banner-final" src="img/gifs/banner-final.webp" width="441" height="60" alt="Banner rosa animado: I ♥ men’s tits">
   </footer>
+  <div id="tareas" class="tareas"><button type="button" id="inicio" class="inicio" aria-expanded="false">❖ Inicio</button><div id="tareas-ventanas" class="tareas-v"></div><span id="reloj" class="reloj">00:00</span></div>
+  <ul id="menu-inicio" class="menu-inicio" hidden>
+    <li><a href="#arcade">🎮 Jugar</a></li><li><a href="#audio">🎵 Audio</a></li><li><a href="#video">🎬 Vídeo</a></li><li><a href="#fuentes">📄 Fuentes</a></li>
+    <li><button type="button" id="ordenar">🪟 Ordenar ventanas</button></li><li><button type="button" id="apagar">⏻ Apagar…</button></li>
+  </ul>
+  <button type="button" id="asistente" class="asistente" aria-live="polite"><span class="globo">¡Hola! Arrastra las ventanas por su barra.</span>🐹</button>
+  <div id="apagado" class="apagado" hidden><p>Ya puedes apagar el ordenador…<br>(haz clic para volver a encenderlo)</p></div>
 </body>
 </html>

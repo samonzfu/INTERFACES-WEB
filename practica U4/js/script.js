@@ -273,9 +273,9 @@ if (tableroSnake) {
     }
 
     function dibujarSnake() {
-      contextoSnake.fillStyle = "#171329";
+      contextoSnake.fillStyle = "#2a1b4d";
       contextoSnake.fillRect(0, 0, tableroSnake.width, tableroSnake.height);
-      contextoSnake.strokeStyle = "#292441";
+      contextoSnake.strokeStyle = "#3b2a68";
       contextoSnake.lineWidth = 1;
       for (var linea = 0; linea <= celdasSnake; linea++) {
         var posicion = linea * tamanoCeldaSnake;
@@ -288,7 +288,7 @@ if (tableroSnake) {
       }
 
       if (comidaSnake) {
-        contextoSnake.fillStyle = "#ff3d9a";
+        contextoSnake.fillStyle = "#ff7ab8";
         contextoSnake.fillRect(
           comidaSnake.x * tamanoCeldaSnake + 3,
           comidaSnake.y * tamanoCeldaSnake + 3,
@@ -298,7 +298,7 @@ if (tableroSnake) {
       }
 
       serpiente.forEach(function (segmento, indice) {
-        contextoSnake.fillStyle = indice === 0 ? "#ffe14d" : "#2ecc40";
+        contextoSnake.fillStyle = indice === 0 ? "#ffe14d" : "#5fe0d0";
         contextoSnake.fillRect(
           segmento.x * tamanoCeldaSnake + 2,
           segmento.y * tamanoCeldaSnake + 2,

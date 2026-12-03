@@ -5,7 +5,8 @@ Abrir index.html en el navegador (no necesita servidor).
 Estructura:
   index.html
   css/estilos.css
-  js/app.js
+  js/app.js        (funcionalidad)
+  js/efectos.js    (animaciones y efectos visuales)
   media/  (imagen WebP/JPG/PNG/SVG, audio MP3/OGG, vídeo MP4/WebM)
 
 Antes de entregar, valida:
